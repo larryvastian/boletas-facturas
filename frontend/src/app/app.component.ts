@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { ApiService } from './core/api.service';
 import { AuthService } from './core/auth.service';
 
 @Component({
@@ -34,6 +35,16 @@ import { AuthService } from './core/auth.service';
       }
     </mat-toolbar>
 
+    @if (modoDemo()) {
+      <div class="aviso-demo" role="status">
+        <mat-icon>info</mat-icon>
+        <span>
+          <strong>Modo demostración:</strong> la API usa una base de datos temporal.
+          Los usuarios y los comprobantes se borran cuando el servicio se reinicia.
+        </span>
+      </div>
+    }
+
     <main class="contenido">
       <router-outlet />
     </main>
@@ -41,4 +52,14 @@ import { AuthService } from './core/auth.service';
 })
 export class AppComponent {
   readonly auth = inject(AuthService);
+  private readonly api = inject(ApiService);
+  readonly modoDemo = signal(false);
+
+  constructor() {
+    this.api.estado().subscribe({
+      next: (estado) => this.modoDemo.set(estado.modoDemo),
+      // Si la API no responde, no se muestra el aviso.
+      error: () => this.modoDemo.set(false),
+    });
+  }
 }

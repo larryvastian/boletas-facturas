@@ -44,6 +44,23 @@ body {
   margin: 0 6px 0 12px;
 }
 
+.aviso-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #fff4d6;
+  border-bottom: 1px solid #f0d38a;
+  color: #6b4d00;
+  font-size: 14px;
+  text-align: center;
+}
+
+.aviso-demo mat-icon {
+  color: #b07d00;
+}
+
 .contenido {
   max-width: 1280px;
   margin: 0 auto;

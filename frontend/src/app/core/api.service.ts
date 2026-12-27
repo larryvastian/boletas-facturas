@@ -25,6 +25,10 @@ export class ApiService {
     return params;
   }
 
+  estado(): Observable<{ ok: boolean; modoDemo: boolean }> {
+    return this.http.get<{ ok: boolean; modoDemo: boolean }>(`${this.base}/health`);
+  }
+
   extraer(archivo: File): Observable<Extraccion> {
     const form = new FormData();
     form.append('archivo', archivo);

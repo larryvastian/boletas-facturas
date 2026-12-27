@@ -4,6 +4,8 @@ import { Controller, Get } from '@nestjs/common';
 export class HealthController {
   @Get()
   estado() {
-    return { ok: true, fecha: new Date().toISOString() };
+    // Sin MONGODB_URI la API usa una base de datos en memoria (modo demostración).
+    const modoDemo = !(process.env.MONGODB_URI || '').trim();
+    return { ok: true, fecha: new Date().toISOString(), modoDemo };
   }
 }
