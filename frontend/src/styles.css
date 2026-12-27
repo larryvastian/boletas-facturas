@@ -1,0 +1,299 @@
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: #f4f6fb;
+  color: #1b1f2a;
+}
+
+.barra {
+  background: #1f3b73;
+  color: #ffffff;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.barra .marca {
+  font-weight: 700;
+  font-size: 18px;
+  margin-left: 4px;
+}
+
+.barra .espacio {
+  flex: 1 1 auto;
+}
+
+.barra a {
+  color: #dce6ff;
+}
+
+.barra .enlace-activo {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.barra .usuario {
+  font-size: 14px;
+  color: #cfe0ff;
+  margin: 0 6px 0 12px;
+}
+
+.contenido {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.pagina-titulo {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 4px 0 4px;
+}
+
+.pagina-sub {
+  color: #5a6478;
+  margin: 0 0 20px;
+}
+
+.cuadricula-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kpi .etiqueta {
+  color: #5a6478;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi .valor {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 6px;
+  color: #1f3b73;
+}
+
+.kpi .nota {
+  font-size: 12px;
+  color: #75809a;
+  margin-top: 4px;
+}
+
+.tarjeta {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(20, 30, 60, 0.08);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.campo {
+  flex: 1 1 160px;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 4px 16px;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+table.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.tabla th,
+table.tabla td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e6e9f2;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+table.tabla th {
+  color: #5a6478;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+table.tabla tbody tr:hover {
+  background: #f7f9fe;
+}
+
+.cifra {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vacio {
+  padding: 28px;
+  text-align: center;
+  color: #75809a;
+}
+
+.error {
+  color: #b3261e;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.exito {
+  color: #1b6b3a;
+  font-size: 13px;
+}
+
+.grafico-caja {
+  height: 320px;
+  position: relative;
+}
+
+.login-fondo {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+  padding: 24px;
+}
+
+.login-texto h1 {
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: #1f3b73;
+}
+
+.login-texto p {
+  font-size: 16px;
+  color: #4a5568;
+  max-width: 460px;
+}
+
+.login-texto ul {
+  color: #4a5568;
+  padding-left: 18px;
+  line-height: 1.9;
+}
+
+.login-caja {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(20, 30, 60, 0.12);
+  max-width: 420px;
+  width: 100%;
+  justify-self: center;
+  box-sizing: border-box;
+}
+
+.login-caja h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.login-caja .pista {
+  color: #5a6478;
+  font-size: 13px;
+  margin: 0 0 18px;
+}
+
+.login-caja form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.login-caja .mat-mdc-form-field {
+  width: 100%;
+}
+
+.login-caja .boton-principal {
+  margin-top: 8px;
+  height: 46px;
+}
+
+.login-caja .cambiar {
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+  color: #5a6478;
+}
+
+.cargando {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  color: #1f3b73;
+  font-size: 14px;
+}
+
+.zona-archivo {
+  border: 2px dashed #b9c6e4;
+  border-radius: 12px;
+  padding: 26px;
+  text-align: center;
+  background: #fbfcff;
+}
+
+.zona-archivo mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  color: #1f3b73;
+}
+
+.zona-archivo p {
+  margin: 6px 0 12px;
+  color: #5a6478;
+  font-size: 13px;
+}
+
+.vista-previa {
+  margin-top: 14px;
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 8px;
+  border: 1px solid #e6e9f2;
+}
+
+.rejilla-doble {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .login-fondo {
+    grid-template-columns: 1fr;
+  }
+  .login-texto {
+    display: none;
+  }
+  .rejilla-doble {
+    grid-template-columns: 1fr;
+  }
+}

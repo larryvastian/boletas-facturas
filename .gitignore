@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+uploads/
+backend/uploads/
+.angular/
+*.log
+.vscode/
+.idea/
+.vercel/
+evidencia-*.png
+backend/prueba-pdf.js
