@@ -2,6 +2,18 @@
 
 Sube una foto o un PDF de una boleta o factura. La IA (Gemini) lee los datos, tú los revisas, los confirmas y quedan en una lista con resumen de total, IGV, top de proveedores y exportación a Excel.
 
+## Demo pública
+
+- App: <https://boletas-ia.vercel.app>
+- Usuario de prueba: `demo@demo.com` / `123456`
+- API: <https://boletas-api-36cx.onrender.com/api>
+
+La app publicada corre en **modo demostración** (base en memoria): un aviso en pantalla lo indica y los datos se reinician cuando el servicio se reinicia. El usuario demo y sus comprobantes de ejemplo se crean solos en cada arranque.
+
+![Panel con totales, gráfico mensual y top de proveedores](capturas/panel.png)
+
+![Inicio de sesión con el aviso de modo demostración](capturas/login.png)
+
 ## Stack
 
 - **Frontend:** Angular 22 + Angular Material (`frontend/`).
@@ -72,7 +84,7 @@ Los PDF se suben con `resource_type: 'image'` para poder previsualizarlos en el 
 Direcciones publicadas:
 
 - API: <https://boletas-api-36cx.onrender.com/api>
-- App: <https://frontend-three-flame-30.vercel.app>
+- App: <https://boletas-ia.vercel.app> (también <https://frontend-three-flame-30.vercel.app>)
 - Código: <https://github.com/larryvastian/boletas-facturas>
 
 ## Pruebas rápidas
@@ -81,7 +93,7 @@ Direcciones publicadas:
 curl http://127.0.0.1:3000/api/health
 ```
 
-- Registro: `POST /api/auth/registro` → `201` (repetido → `400`).
+- Registro: `POST /api/auth/register` → `201` (repetido → `400`).
 - Login: `POST /api/auth/login` → `{ token, user }` (clave mala → `401`).
 - Extraer: `POST /api/receipts/extract` con `archivo` (sin archivo → `400`, más de 15 MB → `413`).
 - Lista: `GET /api/receipts?q=RUC`;
