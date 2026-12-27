@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
+import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 
 @Component({
@@ -39,6 +40,12 @@ import { AuthService } from '../../core/auth.service';
 
       <div class="login-caja">
         <h2>{{ modo() === 'login' ? 'Iniciar sesión' : 'Crear cuenta' }}</h2>
+        @if (modoDemo()) {
+          <div class="pista-demo">
+            <strong>Pruébalo:</strong> entra con demo@demo.com y la contraseña 123456.
+          </div>
+        }
+
         <p class="pista">
           {{
             modo() === 'login'
@@ -113,6 +120,7 @@ import { AuthService } from '../../core/auth.service';
 })
 export class LoginComponent {
   private readonly auth = inject(AuthService);
+  private readonly api = inject(ApiService);
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
 
@@ -120,6 +128,14 @@ export class LoginComponent {
   readonly cargando = signal(false);
   readonly error = signal('');
   readonly verClave = signal(false);
+  readonly modoDemo = signal(false);
+
+  constructor() {
+    this.api.estado().subscribe({
+      next: (estado) => this.modoDemo.set(estado.modoDemo),
+      error: () => this.modoDemo.set(false),
+    });
+  }
 
   readonly form = this.fb.nonNullable.group({
     nombre: [''],

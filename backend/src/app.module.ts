@@ -7,6 +7,9 @@ import { UsersModule } from './users/users.module';
 import { ReceiptsModule } from './receipts/receipts.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { HealthController } from './health.controller';
+import { DemoSeedService } from './common/demo-seed.service';
+import { User, UserSchema } from './users/schemas/user.schema';
+import { Receipt, ReceiptSchema } from './receipts/schemas/receipt.schema';
 
 @Module({
   imports: [
@@ -35,11 +38,16 @@ import { HealthController } from './health.controller';
         return { uri: enMemoria.getUri(), dbName: 'boletas' };
       },
     }),
+    MongooseModule.forFeature([
+      { name: User.name, schema: UserSchema },
+      { name: Receipt.name, schema: ReceiptSchema },
+    ]),
     UsersModule,
     AuthModule,
     ReceiptsModule,
     DashboardModule,
   ],
   controllers: [HealthController],
+  providers: [DemoSeedService],
 })
 export class AppModule {}

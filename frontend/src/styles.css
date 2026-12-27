@@ -230,6 +230,16 @@ table.tabla tbody tr:hover {
   font-size: 22px;
 }
 
+.login-caja .pista-demo {
+  background: #fff4d6;
+  border: 1px solid #f0d38a;
+  color: #6b4d00;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
 .login-caja .pista {
   color: #5a6478;
   font-size: 13px;
