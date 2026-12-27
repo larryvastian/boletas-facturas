@@ -1,4 +1,5 @@
 import { Logger, Module } from '@nestjs/common';
+import { join } from 'node:path';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module';
@@ -18,6 +19,14 @@ import { HealthController } from './health.controller';
 
         // Modo demostración: base de datos en memoria. Los datos se pierden
         // cuando el servicio se reinicia.
+        // El binario de MongoDB se guarda dentro de node_modules para que el
+        // servicio lo reutilice mientras viva la instancia.
+        process.env.MONGOMS_DOWNLOAD_DIR ||= join(
+          process.cwd(),
+          'node_modules',
+          '.cache',
+          'mongodb-memory-server',
+        );
         const { MongoMemoryServer } = await import('mongodb-memory-server');
         const enMemoria = await MongoMemoryServer.create();
         new Logger('MongoDB').warn(
