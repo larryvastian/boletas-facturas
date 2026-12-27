@@ -42,6 +42,8 @@ npm start              # http://127.0.0.1:4200
 
 Sin `CLOUDINARY_*` los archivos se guardan en disco. En Render el disco es efímero, así que en producción Cloudinary es obligatorio.
 
+Sin `MONGODB_URI` la API arranca en **modo demostración**: usa una base MongoDB en memoria. Sirve para probar, pero los usuarios y los comprobantes se pierden cada vez que el servicio se reinicia. Para guardar los datos de verdad hay que definir `MONGODB_URI`.
+
 ## Límites de subida
 
 - Formatos: JPG, PNG, WEBP y PDF.
@@ -66,6 +68,12 @@ Los PDF se suben con `resource_type: 'image'` para poder previsualizarlos en el 
 1. **MongoDB Atlas:** crea el clúster y copia la cadena `mongodb+srv://...` en `MONGODB_URI`.
 2. **Render (API):** usa `render.yaml` (`rootDir: backend`, health check `/api/health`). Carga `MONGODB_URI`, `GEMINI_API_KEY`, `CLOUDINARY_*` (o `CLOUDINARY_URL`), `CORS_ORIGIN` y `PUBLIC_URL`.
 3. **Vercel (frontend):** publica `frontend/` con su `vercel.json`; apunta `apiUrl` al dominio de Render.
+
+Direcciones publicadas:
+
+- API: <https://boletas-api-36cx.onrender.com/api>
+- App: <https://frontend-three-flame-30.vercel.app>
+- Código: <https://github.com/larryvastian/boletas-facturas>
 
 ## Pruebas rápidas
 

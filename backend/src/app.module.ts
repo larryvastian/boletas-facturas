@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Logger, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module';
@@ -12,14 +12,18 @@ import { HealthController } from './health.controller';
     ConfigModule.forRoot({ isGlobal: true }),
     MongooseModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => {
-        const uri = config.get<string>('MONGODB_URI');
-        if (!uri) {
-          throw new Error(
-            'Falta MONGODB_URI en backend/.env. Copia la cadena de conexión de MongoDB Atlas.',
-          );
-        }
-        return { uri };
+      useFactory: async (config: ConfigService) => {
+        const uri = (config.get<string>('MONGODB_URI') || '').trim();
+        if (uri) return { uri };
+
+        // Modo demostración: base de datos en memoria. Los datos se pierden
+        // cuando el servicio se reinicia.
+        const { MongoMemoryServer } = await import('mongodb-memory-server');
+        const enMemoria = await MongoMemoryServer.create();
+        new Logger('MongoDB').warn(
+          'MONGODB_URI no está definido: usando una base de datos en memoria (los datos se pierden al reiniciar).',
+        );
+        return { uri: enMemoria.getUri(), dbName: 'boletas' };
       },
     }),
     UsersModule,

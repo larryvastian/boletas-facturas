@@ -23,6 +23,7 @@
     "class-validator": "^0.14.2",
     "cloudinary": "^2.12.1",
     "exceljs": "^4.4.0",
+    "mongodb-memory-server": "^12.1.0",
     "mongoose": "^9.13.6",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
